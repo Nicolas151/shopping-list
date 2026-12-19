@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f5f4">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<title>Shopping List — Mes courses</title>
+<link rel="icon" href="logo.webp">
+<link rel="apple-touch-icon" href="logo.webp">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<main class="shell">
+<section id="login" class="login" aria-labelledby="login-title" hidden>
+  <div class="login-card">
+    <img class="login-logo" src="logo.webp" alt="Shopping List">
+    <h1 id="login-title">Bienvenue à la maison.</h1>
+    <p>Entre le code familial pour retrouver votre liste commune.</p>
+    <form id="login-form">
+      <label for="code">Code d'accès</label>
+      <input id="code" type="password" placeholder="Votre code familial" autocomplete="current-password" maxlength="128" required>
+      <label class="remember"><input id="remember" type="checkbox" checked> Se souvenir de ce téléphone</label>
+      <button class="primary full" type="submit">Accéder à la liste <span aria-hidden="true">→</span></button>
+    </form>
+    <p class="notice" id="login-message" role="status" aria-live="polite"></p>
+  </div>
+</section>
+<section id="loading" class="loading" aria-live="polite"><img src="logo.webp" alt="Shopping List"><p>Chargement de la liste…</p><button id="retry-start" class="secondary" hidden>Réessayer</button></section>
+<section id="app" hidden>
+  <header class="topbar">
+    <div class="brand"><img src="logo.webp" alt="Shopping List"><div><h1>Ma liste</h1><p>Les courses de la maison</p></div></div>
+    <div class="top-actions">
+      <button class="icon-btn" id="refresh" title="Actualiser la liste" aria-label="Actualiser la liste">↻</button>
+      <button class="icon-btn" id="settings" title="Compte et accès" aria-label="Compte et accès">⋯</button>
+    </div>
+  </header>
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+  <section class="summary" aria-label="Progression des courses">
+    <div><p>À acheter</p><strong id="remaining">0</strong><span id="remaining-unit"> produits</span></div>
+    <div class="progress-wrap"><span id="complete-label">0/0</span><div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress"></div></div></div>
+  </section>
+  <section class="add-panel" aria-label="Ajouter un produit">
+    <form id="add-form">
+      <div class="add-line"><label class="sr-only" for="product">Produit à ajouter</label><input id="product" placeholder="Qu'est-ce qu'il manque ?" autocomplete="off" maxlength="100" required><button class="primary plus" type="submit" aria-label="Ajouter le produit">+</button></div>
+      <button class="subtle detail-toggle" type="button" id="details-toggle" aria-expanded="false" aria-controls="add-details">+ Quantité, unité ou rayon <span aria-hidden="true">⌄</span></button>
+      <div class="detail-fields" id="add-details" hidden>
+        <div><label for="quantity">Quantité (facultatif)</label><input id="quantity" type="number" step="any" min="0.001" max="9999" placeholder="1" inputmode="decimal"></div>
+        <div><label for="unit">Unité</label><select id="unit"><option value="">Aucune</option></select></div>
+        <div class="span2"><label for="category">Rayon</label><select id="category"><option value="">Automatique</option></select></div>
+      </div>
+    </form>
+    <div id="quick" class="quick" aria-label="Suggestions rapides"></div>
+  </section>
+  <nav class="tabs" aria-label="Navigation">
+    <button class="tab active" data-tab="list" aria-selected="true">Ma liste <span id="tab-count">0</span></button>
+    <button class="tab" data-tab="history" aria-selected="false">Historique</button>
+  </nav>
+  <section id="list-view">
+    <div id="groups"></div>
+    <div id="bought" class="bought" hidden><div class="section-title"><h2>Déjà achetés <span id="bought-count"></span></h2><button class="subtle" id="archive">Terminer les courses</button></div><div id="checked-items"></div></div>
+  </section>
+  <section id="history-view" hidden>
+    <div class="section-title"><h2>Achats précédents</h2><span class="muted small">Réajouter d'un geste</span></div>
+    <div id="history-items"></div>
+  </section>
+</section>
+</main>
+<dialog id="edit-dialog">
+  <form id="edit-form">
+    <div class="dialog-head"><h2>Modifier le produit</h2><button class="icon-btn" type="button" data-close="edit-dialog" aria-label="Fermer">×</button></div>
+    <label for="edit-product">Produit</label><input id="edit-product" maxlength="100" required>
+    <div class="detail-fields"><div><label for="edit-quantity">Quantité</label><input id="edit-quantity" type="number" step="any" min="0.001" max="9999" inputmode="decimal" required></div><div><label for="edit-unit">Unité</label><select id="edit-unit"></select></div><div class="span2"><label for="edit-category">Rayon</label><select id="edit-category"></select></div></div>
+    <button class="primary full" type="submit">Enregistrer</button>
+    <button class="danger full" id="remove" type="button">Supprimer de la liste</button>
+  </form>
+</dialog>
+<dialog id="settings-dialog">
+  <div class="dialog-head"><h2>Accès familial</h2><button class="icon-btn" type="button" data-close="settings-dialog" aria-label="Fermer">×</button></div>
+  <p>Un seul espace partagé. Les modifications sont synchronisées à l'ouverture, au retour sur cette page, ou avec le bouton d'actualisation.</p>
+  <button class="secondary full" id="logout" type="button">Déconnecter ce téléphone</button>
+</dialog>
+</body>
+</html>
